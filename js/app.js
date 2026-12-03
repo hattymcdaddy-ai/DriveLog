@@ -15,9 +15,10 @@ function addSession() {
   const sessions = getSessions();
 
   sessions.push({
+    date: driveDate,
     hours,
     nightDrive
-  });
+});
 
   saveSessions(sessions);
 
@@ -57,5 +58,10 @@ function updateDashboard() {
   ).textContent =
     `Night Hours: ${night.toFixed(1)}`;
 }
+
+document.getElementById(
+  "driveDate"
+).value =
+new Date().toISOString().split("T")[0];
 
 updateDashboard();
