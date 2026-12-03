@@ -61,40 +61,48 @@ function updateDashboard() {
   renderHistory();
 }
 
-function renderHistory() {
+function deleteSession(index) {
 
   const sessions = getSessions();
 
-  const history =
-    document.getElementById("historyList");
+  sessions.splice(index, 1);
 
-  if (sessions.length === 0) {
+  saveSessions(sessions);
 
-    history.innerHTML =
-      "No sessions recorded yet.";
+  updateDashboard();
+}
 
+function editSession(index) {
+
+  const sessions = getSessions();
+
+  const session = sessions[index];
+
+  const newHours = prompt(
+    "Edit hours:",
+    session.hours
+  );
+
+  if (newHours === null) {
     return;
   }
 
-  history.innerHTML = "";
+  const newDate = prompt(
+    "Edit date:",
+    session.date
+  );
 
-  sessions
-    .slice()
-    .reverse()
-    .forEach((session, index) => {
+  if (newDate === null) {
+    return;
+  }
 
-      const item =
-        document.createElement("div");
+  session.hours =
+    parseFloat(newHours);
 
-      item.className =
-        "history-item";
+  session.date =
+    newDate;
 
-      item.innerHTML = `
-        <strong>${session.date}</strong><br>
-        ${session.hours} hrs |
-        ${session.nightDrive ? "Night" : "Day"}
-      `;
+  saveSessions(sessions);
 
-      history.appendChild(item);
-    });
+  updateDashboard();
 }
