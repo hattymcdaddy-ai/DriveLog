@@ -97,12 +97,15 @@ function editSession(index) {
   }
 
   session.hours =
-    parseFloat(newHours);
+  parseFloat(newHours);
 
-  session.date =
-    newDate;
+session.date =
+  newDate;
 
-  saveSessions(sessions);
+saveSessions(sessions);
+
+updateDashboard();
+}
 
   function renderHistory() {
 
