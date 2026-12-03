@@ -57,11 +57,44 @@ function updateDashboard() {
     "nightHours"
   ).textContent =
     `Night Hours: ${night.toFixed(1)}`;
+
+  renderHistory();
 }
 
-document.getElementById(
-  "driveDate"
-).value =
-new Date().toISOString().split("T")[0];
+function renderHistory() {
 
-updateDashboard();
+  const sessions = getSessions();
+
+  const history =
+    document.getElementById("historyList");
+
+  if (sessions.length === 0) {
+
+    history.innerHTML =
+      "No sessions recorded yet.";
+
+    return;
+  }
+
+  history.innerHTML = "";
+
+  sessions
+    .slice()
+    .reverse()
+    .forEach((session, index) => {
+
+      const item =
+        document.createElement("div");
+
+      item.className =
+        "history-item";
+
+      item.innerHTML = `
+        <strong>${session.date}</strong><br>
+        ${session.hours} hrs |
+        ${session.nightDrive ? "Night" : "Day"}
+      `;
+
+      history.appendChild(item);
+    });
+}
