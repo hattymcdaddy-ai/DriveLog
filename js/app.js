@@ -155,4 +155,3 @@ function editSession(index) {
 }
 
   updateDashboard();
-}
