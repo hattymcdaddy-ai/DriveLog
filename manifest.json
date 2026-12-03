@@ -1,0 +1,8 @@
+{
+  "name": "DriveLog",
+  "short_name": "DriveLog",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#2563eb",
+  "theme_color": "#2563eb"
+}
