@@ -45,3 +45,19 @@ button {
 
   border-bottom: none;
 }
+
+.history-item button {
+
+  width: auto;
+
+  margin-right: 10px;
+
+  padding: 8px 12px;
+}
+
+.history-item {
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #ddd;
+}
