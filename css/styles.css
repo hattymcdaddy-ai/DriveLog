@@ -33,3 +33,15 @@ button {
   border: none;
   border-radius: 8px;
 }
+
+.history-item {
+
+  border-bottom: 1px solid #ddd;
+
+  padding: 10px 0;
+}
+
+.history-item:last-child {
+
+  border-bottom: none;
+}
