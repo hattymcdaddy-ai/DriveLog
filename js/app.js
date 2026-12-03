@@ -1,70 +1,58 @@
 function addSession() {
 
-    const hours =
-        parseFloat(
-            document.getElementById("hours").value
-        );
+  const hours = parseFloat(
+    document.getElementById("hours").value
+  );
 
-    const roadType =
-        document.getElementById("roadType").value;
+  const nightDrive =
+    document.getElementById("nightDrive").checked;
 
-    const traffic =
-        document.getElementById("traffic").value;
+  if (!hours) return;
 
-    const nightDrive =
-        document.getElementById("nightDrive").checked;
+  const sessions = getSessions();
 
-    if (!hours) {
-        return;
-    }
+  sessions.push({
+    hours,
+    nightDrive
+  });
 
-    const sessions = getSessions();
+  saveSessions(sessions);
 
-    sessions.push({
-        date: new Date(),
-        hours,
-        roadType,
-        traffic,
-        nightDrive
-    });
-
-    saveSessions(sessions);
-
-    updateDashboard();
+  updateDashboard();
 }
 
 function updateDashboard() {
 
-    const sessions = getSessions();
+  const sessions = getSessions();
 
-    let total = 0;
-    let night = 0;
+  let total = 0;
+  let night = 0;
 
-    sessions.forEach(session => {
+  sessions.forEach(session => {
 
-        total += session.hours;
+    total += session.hours;
 
-        if (session.nightDrive) {
-            night += session.hours;
-        }
-    });
+    if (session.nightDrive) {
+      night += session.hours;
+    }
+  });
 
-    const day = total - night;
+  const day = total - night;
 
-    document.getElementById(
-        "totalHours"
-    ).textContent =
-        `Total Hours: ${total.toFixed(1)}`;
+  document.getElementById(
+    "totalHours"
+  ).textContent =
+    `Total Hours: ${total.toFixed(1)}`;
 
-    document.getElementById(
-        "dayHours"
-    ).textContent =
-        `Day Hours: ${day.toFixed(1)}`;
+  document.getElementById(
+    "dayHours"
+  ).textContent =
+    `Day Hours: ${day.toFixed(1)}`;
 
-    document.getElementById(
-        "nightHours"
-    ).textContent =
-        `Night Hours: ${night.toFixed(1)}`;
+  document.getElementById(
+    "nightHours"
+  ).textContent =
+    `Night Hours: ${night.toFixed(1)}`;
 }
 
 updateDashboard();
