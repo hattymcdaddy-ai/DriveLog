@@ -1,5 +1,8 @@
 function addSession() {
 
+  const driveDate =
+  document.getElementById("driveDate").value;
+
   const hours = parseFloat(
     document.getElementById("hours").value
   );
