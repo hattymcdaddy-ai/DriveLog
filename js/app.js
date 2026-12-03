@@ -104,5 +104,55 @@ function editSession(index) {
 
   saveSessions(sessions);
 
+  function renderHistory() {
+
+  const sessions = getSessions();
+
+  const history =
+    document.getElementById("historyList");
+
+  if (sessions.length === 0) {
+
+    history.innerHTML =
+      "No sessions recorded yet.";
+
+    return;
+  }
+
+  history.innerHTML = "";
+
+  sessions
+    .slice()
+    .reverse()
+    .forEach((session, index) => {
+
+      const actualIndex =
+        sessions.length - 1 - index;
+
+      const item =
+        document.createElement("div");
+
+      item.className =
+        "history-item";
+
+      item.innerHTML = `
+        <strong>${session.date}</strong><br>
+        ${session.hours} hrs |
+        ${session.nightDrive ? "Night" : "Day"}
+        <br><br>
+
+        <button onclick="editSession(${actualIndex})">
+          Edit
+        </button>
+
+        <button onclick="deleteSession(${actualIndex})">
+          Delete
+        </button>
+      `;
+
+      history.appendChild(item);
+    });
+}
+
   updateDashboard();
 }
