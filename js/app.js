@@ -1,28 +1,36 @@
-function addSession() {
+let editingIndex = null;
 
-  const driveDate =
-  document.getElementById("driveDate").value;
-
-  const hours = parseFloat(
-    document.getElementById("hours").value
-  );
-
-  const nightDrive =
-    document.getElementById("nightDrive").checked;
-
-  if (!hours) return;
+function editSession(index) {
 
   const sessions = getSessions();
 
-  sessions.push({
-    date: driveDate,
-    hours,
-    nightDrive
-});
+  const session = sessions[index];
 
-  saveSessions(sessions);
+  document.getElementById(
+    "driveDate"
+  ).value = session.date;
 
-  updateDashboard();
+  document.getElementById(
+    "hours"
+  ).value = session.hours;
+
+  document.getElementById(
+    "roadType"
+  ).value = session.roadType;
+
+  document.getElementById(
+    "traffic"
+  ).value = session.traffic;
+
+  document.getElementById(
+    "nightDrive"
+  ).checked = session.nightDrive;
+
+  editingIndex = index;
+
+  document.getElementById(
+    "saveButton"
+  ).textContent = "Update Session";
 }
 
 function updateDashboard() {
