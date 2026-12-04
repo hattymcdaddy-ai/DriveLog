@@ -114,7 +114,10 @@ function updateDashboard() {
   const sessions = getSessions();
 
   let total = 0;
-  let night = 0;
+let night = 0;
+
+let highway = 0;
+let city = 0;
 
   sessions.forEach(session => {
 
@@ -123,6 +126,23 @@ function updateDashboard() {
     if (session.nightDrive) {
       night += session.hours;
     }
+
+    sessions.forEach(session => {
+
+  total += session.hours;
+
+  if (session.nightDrive) {
+    night += session.hours;
+  }
+
+  if (session.roadType === "Highway") {
+    highway += session.hours;
+  }
+
+  if (session.roadType === "City") {
+    city += session.hours;
+  }
+
   });
 
   const day = total - night;
@@ -141,6 +161,16 @@ function updateDashboard() {
     "nightHours"
   ).textContent =
     `Night Hours: ${night.toFixed(1)}`;
+
+    document.getElementById(
+  "highwayHours"
+).textContent =
+  `Highway Hours: ${highway.toFixed(1)}`;
+
+document.getElementById(
+  "cityHours"
+).textContent =
+  `City Hours: ${city.toFixed(1)}`;
 
   renderHistory();
 }
