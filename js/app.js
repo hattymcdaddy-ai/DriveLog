@@ -1,5 +1,81 @@
 let editingIndex = null;
 
+function addSession() {
+
+  const driveDate =
+    document.getElementById(
+      "driveDate"
+    ).value;
+
+  const hours =
+    parseFloat(
+      document.getElementById(
+        "hours"
+      ).value
+    );
+
+  const roadType =
+    document.getElementById(
+      "roadType"
+    ).value;
+
+  const traffic =
+    document.getElementById(
+      "traffic"
+    ).value;
+
+  const nightDrive =
+    document.getElementById(
+      "nightDrive"
+    ).checked;
+
+  if (!hours) return;
+
+  const sessions =
+    getSessions();
+
+  const sessionData = {
+    date: driveDate,
+    hours,
+    roadType,
+    traffic,
+    nightDrive
+  };
+
+  if (editingIndex !== null) {
+
+    sessions[editingIndex] =
+      sessionData;
+
+    editingIndex = null;
+
+    document.getElementById(
+      "saveButton"
+    ).textContent =
+      "Save Session";
+
+  } else {
+
+    sessions.push(
+      sessionData
+    );
+  }
+
+  saveSessions(
+    sessions
+  );
+
+  document.getElementById(
+    "hours"
+  ).value = "";
+
+  document.getElementById(
+    "nightDrive"
+  ).checked = false;
+
+  updateDashboard();
+}
+
 function editSession(index) {
 
   const sessions = getSessions();
