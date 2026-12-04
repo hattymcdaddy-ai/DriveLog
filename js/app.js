@@ -67,6 +67,8 @@ function deleteSession(index) {
 
   sessions.splice(index, 1);
 
+  alert("Session updated!");
+
   saveSessions(sessions);
 
   updateDashboard();
@@ -99,8 +101,9 @@ function editSession(index) {
   session.hours =
   parseFloat(newHours);
 
-session.date =
-  newDate;
+if (newDate.trim() !== "") {
+    session.date = newDate;
+}
 
 saveSessions(sessions);
 
