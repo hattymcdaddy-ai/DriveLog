@@ -224,6 +224,29 @@ saveSessions(sessions);
 updateDashboard();
 }
 
+  function formatDate(dateString) {
+
+  const date =
+    new Date(dateString);
+
+  const month =
+    String(
+      date.getMonth() + 1
+    ).padStart(2, "0");
+
+  const day =
+    String(
+      date.getDate()
+    ).padStart(2, "0");
+
+  const year =
+    String(
+      date.getFullYear()
+    ).slice(-2);
+
+  return `${month}/${day}/${year}`;
+}
+
   function renderHistory() {
 
   const sessions = getSessions();
@@ -256,7 +279,7 @@ updateDashboard();
         "history-item";
 
       item.innerHTML = `
-        <strong>${session.date}</strong><br>
+        <strong>${formatDate(session.date)}</strong>
         ${session.hours} hrs |
         ${session.nightDrive ? "Night" : "Day"}
         <br><br>
